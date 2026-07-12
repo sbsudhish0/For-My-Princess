@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Best Friend Keerthana 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="welcomeScreen">
+    <div class="welcomeContent">
+        <h1>🌸 Hello Dear Keerthana 🌸</h1>
+        <p>✨ Wish You Many More Happy Returns of the Day ✨</p>
+        <p>💖 Tap anywhere to begin the journey 💖</p>
+    </div>
+</div>
+
+<audio id="bgm" loop>
+    <source src="assets/music.mp3" type="audio/mpeg">
+</audio>
+<div class="watermark">HAPPY BIRTHDAY</div>
+<img src="assets/pink-cake.png" class="cake-bg" alt="cake">
+<img src="assets/balloon.png" class="balloon balloon1">
+<img src="assets/balloon.png" class="balloon balloon2">
+<img src="assets/balloon.png" class="balloon balloon3">
+<img src="assets/balloon.png" class="balloon balloon4">
+<div class="container">
+<h1>🌸 Princess Keerthana 🌸</h1>
+<p>💖 A little birthday magic is waiting for you...</p>
+<div id="countdown">
+<div class="card"><span id="days">00</span><p>Days</p></div>
+<div class="card"><span id="hours">00</span><p>Hours</p></div>
+<div class="card"><span id="minutes">00</span><p>Minutes</p></div>
+<div class="card"><span id="seconds">00</span><p>Seconds</p></div>
+</div>
+<button id="nextBtn" disabled>🔒 A Birthday Surprise Awaits...</button>
+<p id="msg">🌷 Something special is being prepared...</p>
+</div>
+<script src="script.js"></script>
+<script>
+const music = document.getElementById("bgMusic");
+
+music.addEventListener("loadedmetadata", () => {
+
+    const savedTime = localStorage.getItem("musicTime");
+
+    if(savedTime){
+        music.currentTime = parseFloat(savedTime);
+    }
+
+    music.play().catch(() => {});
+});
+
+setInterval(() => {
+
+    localStorage.setItem(
+        "musicTime",
+        music.currentTime
+    );
+
+}, 250);
+</script>
+</body>
+</html>

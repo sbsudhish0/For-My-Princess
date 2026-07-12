@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reasons Why You're Special ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+
+    background:linear-gradient(
+        135deg,
+        #ffe4ec,
+        #fff5f8
+    );
+
+    font-family:'Comic Sans MS',cursive;
+}
+
+/* Layout */
+
+.container{
+    height:100vh;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:60px;
+}
+
+/* Left Side */
+
+.left{
+    width:50%;
+}
+
+.title{
+    color:#d6336c;
+    font-size:3rem;
+    margin-bottom:40px;
+
+    text-shadow:
+    0 0 15px rgba(214,51,108,.15);
+}
+
+.reason{
+    font-size:1.3rem;
+    color:#444;
+
+    margin-bottom:25px;
+
+    opacity:0;
+    transform:translateX(-30px);
+
+    animation:slideIn .8s forwards;
+}
+
+.reason:nth-child(2){ animation-delay:1s; }
+.reason:nth-child(3){ animation-delay:3s; }
+.reason:nth-child(4){ animation-delay:5s; }
+.reason:nth-child(5){ animation-delay:7s; }
+.reason:nth-child(6){ animation-delay:9s; }
+
+/* Right Side */
+
+.right{
+    width:40%;
+    position:relative;
+    height:500px;
+}
+
+.photo{
+    position:absolute;
+
+    width:220px;
+
+    border:10px solid white;
+    border-bottom:35px solid white;
+
+    border-radius:10px;
+
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+
+    opacity:0;
+
+    animation:fadePhoto 1s forwards;
+}
+
+.photo1{
+    top:0;
+    left:50px;
+
+    transform:rotate(-10deg);
+
+    animation-delay:2s;
+}
+
+.photo2{
+    top:140px;
+    left:150px;
+
+    transform:rotate(8deg);
+
+    animation-delay:4s;
+}
+
+.photo3{
+    top:280px;
+    left:70px;
+
+    transform:rotate(-8deg);
+
+    animation-delay:6s;
+}
+
+/* Petals */
+
+.petal{
+    position:fixed;
+    top:-60px;
+    pointer-events:none;
+    z-index:9999;
+
+    animation:petalFall linear forwards;
+}
+
+@keyframes petalFall{
+
+    0%{
+        transform:
+        translateX(0)
+        translateY(0)
+        rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:
+        translateX(-60px)
+        translateY(110vh)
+        rotate(360deg);
+        opacity:0;
+    }
+}
+
+@keyframes slideIn{
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+@keyframes fadePhoto{
+    to{
+        opacity:1;
+    }
+}
+@media(max-width:768px){
+
+    .container{
+        flex-direction:column;
+        padding:20px;
+        overflow-y:auto;
+    }
+
+    .left{
+        width:100%;
+        text-align:center;
+    }
+
+    .right{
+        width:100%;
+        height:450px;
+        margin-top:30px;
+    }
+
+    .title{
+        font-size:2rem;
+    }
+
+    .reason{
+        font-size:1rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+    <audio id="bgMusic" autoplay loop>
+    <source src="../assets/music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <div class="left">
+
+        <h1 class="title">
+            Reasons Why You're Special ❤️
+        </h1>
+
+        <div class="reason">
+            ✨ Your smile can brighten even the worst day.
+        </div>
+
+        <div class="reason">
+            🌸 Your kindness makes everyone feel comfortable.
+        </div>
+
+        <div class="reason">
+            💖 You make ordinary moments unforgettable.
+        </div>
+
+        <div class="reason">
+            🌷 Your laugh is one of my favorite sounds.
+        </div>
+
+        <div class="reason">
+            👑 You're simply one of a kind.
+        </div>
+        <button class="next-btn" onclick="goToFinal()">
+        One Last Message 💌
+    </button>
+
+    </div>
+
+    <div class="right">
+
+        <img src="../assets/photo1.jpg" class="photo photo1">
+
+        <img src="../assets/photo2.jpg" class="photo photo2">
+
+        <img src="../assets/photo3.jpg" class="photo photo3">
+
+    </div>
+
+</div>
+
+<script>
+
+function createPetal(){
+
+    const petal=document.createElement("img");
+
+    petal.src="../assets/petal.png";
+
+    petal.className="petal";
+
+    if(Math.random()<0.5){
+        petal.style.left=Math.random()*20+"vw";
+    }
+    else{
+        petal.style.left=(80+Math.random()*20)+"vw";
+    }
+
+    petal.style.width=
+    (20+Math.random()*20)+"px";
+
+    petal.style.animationDuration=
+    (8+Math.random()*4)+"s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(()=>{
+        petal.remove();
+    },12000);
+}
+
+setInterval(createPetal,180);
+
+</script>
+<script>
+const music = document.getElementById("bgMusic");
+
+music.addEventListener("loadedmetadata", () => {
+
+    const savedTime = localStorage.getItem("musicTime");
+
+    if(savedTime){
+        music.currentTime = parseFloat(savedTime);
+    }
+
+    music.play().catch(() => {});
+});
+
+setInterval(() => {
+
+    localStorage.setItem(
+        "musicTime",
+        music.currentTime
+    );
+
+}, 250);
+</script>
+<script>
+
+function goToFinal(){
+
+    const music =
+    document.getElementById("bgMusic");
+
+    localStorage.setItem(
+        "musicTime",
+        music.currentTime
+    );
+
+    window.location.href="final.html";
+}
+
+</script>
+<style>
+.next-btn{
+
+    margin-top:40px;
+
+    padding:14px 35px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#ff7da8;
+
+    color:white;
+
+    font-size:1rem;
+
+    cursor:pointer;
+
+    box-shadow:0 5px 15px rgba(255,125,168,.4);
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    animation:
+    showButton 1s 10.5s forwards,
+    glow 2s 11.5s infinite alternate;
+
+    transition:.3s;
+}
+
+.next-btn:hover{
+
+    transform:translateY(0) scale(1.05);
+}
+
+@keyframes showButton{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes glow{
+
+    from{
+        box-shadow:
+        0 0 10px rgba(255,125,168,.3);
+    }
+
+    to{
+        box-shadow:
+        0 0 25px rgba(255,125,168,.8);
+    }
+}
+
+
+</style>
+
+</body>
+</html>

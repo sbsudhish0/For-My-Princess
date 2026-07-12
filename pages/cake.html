@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 19th Birthday ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffe4ec,#fff5f8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Comic Sans MS',cursive;
+}
+
+.cake-scene{
+    text-align:center;
+    position:relative;
+}
+
+/* Cake */
+
+.cake{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    position:relative;
+}
+
+/* Candle */
+
+.candle{
+    width:10px;
+    height:45px;
+
+    background:
+    repeating-linear-gradient(
+        45deg,
+        white,
+        white 5px,
+        #ff7da8 5px,
+        #ff7da8 10px
+    );
+
+    border-radius:5px;
+
+    opacity:0;
+
+    transform:translateY(30px);
+
+    animation:appear .5s 2.8s forwards;
+
+    position:relative;
+}
+
+.flame{
+    width:16px;
+    height:20px;
+
+    background:gold;
+
+    position:absolute;
+    top:-18px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    border-radius:50%;
+
+    opacity:0;
+
+    box-shadow:0 0 20px orange;
+
+    animation:
+    flameOn .4s 3.4s forwards,
+    flicker .8s 3.8s infinite alternate;
+}
+
+/* Layers */
+
+.layer{
+    border-radius:18px;
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.top{
+    width:120px;
+    height:50px;
+    background:#ff9db9;
+    border-radius:18px;
+    border-bottom:4px solid white;
+
+    animation:appear .6s .4s forwards;
+}
+
+.middle{
+    width:180px;
+    height:60px;
+    background:#ffc1d6;
+
+    margin-top:-6px;
+
+    border-radius:18px;
+    border-bottom:4px solid white;
+
+    animation:appear .6s 1.1s forwards;
+}
+
+.bottom{
+    width:250px;
+    height:70px;
+    background:#ffdce7;
+
+    margin-top:-6px;
+
+    border-radius:18px;
+
+    position:relative;
+
+    animation:appear .6s 1.8s forwards;
+}
+
+/* Frosting */
+
+.bottom::before{
+    content:"";
+
+    position:absolute;
+
+    width:0;
+    height:14px;
+
+    background:white;
+
+    top:8px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    border-radius:20px;
+
+    
+    animation:frosting .8s 2.3s forwards;
+}
+/* Plate */
+
+.plate{
+    width:300px;
+    height:16px;
+
+    background:white;
+
+    border-radius:30px;
+
+    margin-top:10px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+    opacity:0;
+
+    animation:appear .5s forwards;
+}
+
+/* Text */
+
+.happy{
+    margin-top:50px;
+
+    color:#d6336c;
+
+    font-size:4rem;
+
+    opacity:0;
+
+    animation:textShow .8s 4.2s forwards;
+}
+
+.birthday{
+    color:#d6336c;
+
+    font-size:4rem;
+
+    opacity:0;
+
+    animation:textShow .8s 4.8s forwards;
+}
+
+/* Petals */
+
+.petal{
+    position:fixed;
+
+    top:-60px;
+
+    pointer-events:none;
+
+    z-index:9999;
+
+    animation:petalFall linear forwards;
+}
+
+@keyframes petalFall{
+
+    0%{
+        transform:
+        translateX(0)
+        translateY(0)
+        rotate(0deg);
+
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    50%{
+        transform:
+        translateX(60px)
+        translateY(50vh)
+        rotate(180deg);
+    }
+
+    100%{
+        transform:
+        translateX(-60px)
+        translateY(110vh)
+        rotate(360deg);
+
+        opacity:0;
+    }
+}
+
+@keyframes appear{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes frosting{
+    from{
+        width:0;
+        opacity:0;
+    }
+
+    to{
+        width:220px;
+        opacity:1;
+    }
+}
+@keyframes flameOn{
+    to{
+        opacity:1;
+    }
+}
+
+@keyframes flicker{
+    from{
+        transform:
+        translateX(-50%)
+        scale(1);
+    }
+
+    to{
+        transform:
+        translateX(-50%)
+        scale(1.15);
+    }
+}
+
+@keyframes textShow{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+    <audio id="bgMusic" autoplay loop>
+    <source src="../assets/music.mp3" type="audio/mpeg">
+</audio>
+    <div class="page-enter"></div>
+
+<div class="cake-scene">
+
+    <div class="cake">
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+        <div class="layer top"></div>
+
+        <div class="layer middle"></div>
+
+        <div class="layer bottom"></div>
+
+        <div class="plate"></div>
+
+    </div>
+
+    <h1 class="happy">Happy 19th</h1>
+
+    <h1 class="birthday">Birthday ❤️</h1>
+
+</div>
+
+<script>
+
+function createPetal(){
+
+    const petal=document.createElement("img");
+
+    petal.src="../assets/petal.png";
+
+    petal.className="petal";
+
+    if(Math.random()<0.5){
+        petal.style.left=Math.random()*20+"vw";
+    }
+    else{
+        petal.style.left=(80+Math.random()*20)+"vw";
+    }
+
+    petal.style.width=
+    (20+Math.random()*20)+"px";
+
+    petal.style.animationDuration=
+    (8+Math.random()*5)+"s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(()=>{
+        petal.remove();
+    },13000);
+}
+
+setInterval(createPetal,180);
+
+</script>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+music.addEventListener("loadedmetadata", () => {
+
+    const savedTime = localStorage.getItem("musicTime");
+
+    if(savedTime){
+        music.currentTime = parseFloat(savedTime);
+    }
+
+    music.play().catch(() => {});
+});
+
+setInterval(() => {
+
+    localStorage.setItem(
+        "musicTime",
+        music.currentTime
+    );
+
+}, 250);
+</script>
+
+<button class="next-btn" onclick="window.location.href='special.html'">
+    I Have Something Special For You ❤️
+</button>
+<style>
+.next-btn{
+    margin-top:30px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff7da8;
+    color:white;
+    font-size:1.1rem;
+    cursor:pointer;
+    opacity:0;
+
+    animation:textShow .8s 6s forwards;
+}
+</style>
+
+</body>
+</html>

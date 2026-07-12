@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Keerthana 💖</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ff9ecf,
+    #ffdff2
+    );
+
+    font-family:Poppins,sans-serif;
+    overflow:hidden;
+}
+
+h1{
+    color:white;
+    font-size:4rem;
+    text-align:center;
+    text-shadow:
+    0 0 20px #ff1493;
+}
+
+p{
+    color:white;
+    font-size:1.3rem;
+    text-align:center;
+    max-width:700px;
+}
+
+button{
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#ff1493;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+    <audio id="bgm" loop>
+    <source src="../assets/music.mp3" type="audio/mpeg">
+</audio>
+    <div class="page-enter"></div>
+
+<h1>
+🎉 Happy Birthday Keerthana 🎉
+</h1>
+
+<p>
+💖 My Princess, this is only the beginning of your birthday journey.
+More surprises are waiting for you...
+🌸✨🎂👑
+</p>
+
+<button onclick="goToCake()">
+    One More Surprise 🎂
+</button>
+
+<script>
+function goToCake(){
+
+    const music = document.getElementById("bgMusic");
+
+    if(music){
+        localStorage.setItem(
+            "musicTime",
+            music.currentTime
+        );
+    }
+
+    window.location.href = "cake.html";
+}
+</script>
+<script>
+
+const music =
+document.getElementById("bgm");
+
+
+let savedTime =
+sessionStorage.getItem("musicTime");
+
+
+if(savedTime){
+
+    music.currentTime =
+    savedTime;
+
+}
+
+
+music.volume = 0.3;
+
+
+music.play();
+
+
+music.addEventListener(
+"pause",
+()=>{
+
+    music.play();
+
+});
+
+</script>
+<script>
+const music = document.getElementById("bgMusic");
+
+music.addEventListener("loadedmetadata", () => {
+
+    const savedTime = localStorage.getItem("musicTime");
+
+    if(savedTime){
+        music.currentTime = parseFloat(savedTime);
+    }
+
+    music.play().catch(() => {});
+});
+
+setInterval(() => {
+
+    localStorage.setItem(
+        "musicTime",
+        music.currentTime
+    );
+
+}, 250);
+</script>
+</body>
+</html>

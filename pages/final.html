@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Last Letter ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ffe4ec,
+        #fff5f8
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:'Georgia',serif;
+}
+
+/* Sparkles */
+
+body::before{
+    content:"";
+
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,255,255,.9) 2px,
+        transparent 2px
+    );
+
+    background-size:80px 80px;
+
+    opacity:.4;
+
+    animation:twinkle 10s linear infinite;
+
+    pointer-events:none;
+}
+
+@keyframes twinkle{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-80px);
+    }
+}
+
+/* Envelope */
+
+.envelope-container{
+
+    position:relative;
+
+    width:360px;
+    height:240px;
+
+    cursor:pointer;
+
+    transition:1s;
+
+    z-index:10;
+}
+
+.envelope-back{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:#f8d7da;
+
+    border-radius:15px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.15);
+}
+
+.envelope-front{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+    height:130px;
+
+    background:#f4b6c2;
+
+    border-radius:0 0 15px 15px;
+}
+
+.seal{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:70px;
+    height:70px;
+
+    background:white;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:2rem;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,.15);
+}
+
+.click-text{
+
+    position:absolute;
+
+    bottom:-50px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:#d6336c;
+
+    font-size:1.2rem;
+
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+    0%,100%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:.5;
+    }
+}
+
+/* Letter Page */
+
+.letter-page{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:1.5s;
+}
+
+.paper{
+
+    position:relative;
+    width:90%;
+    max-width:900px;
+
+    height:80vh;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(255,255,255,.98),
+            rgba(255,250,245,.98)
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 31px,
+            rgba(0,0,0,.025) 32px
+        );
+
+    border:2px solid #f3c8d5;
+
+    border-radius:28px;
+
+    padding:55px;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.15),
+        inset 0 0 25px rgba(255,255,255,.7);
+
+    transform:scale(.2);
+
+    transition:1.5s;
+
+    overflow:auto;
+}
+
+.letter-title{
+
+    text-align:center;
+
+    color:#d6336c;
+
+    margin-bottom:35px;
+
+    font-size:2.5rem;
+
+    opacity:0;
+
+    transform:translateY(-15px);
+
+    transition:1.2s ease;
+}
+
+.message{
+
+    color:#555;
+
+    line-height:2;
+
+    font-size:1.15rem;
+
+    opacity:0;
+
+    transition:1s;
+}
+
+.message p{
+
+    opacity:0;
+
+    transform:translateY(25px);
+
+    transition:0.8s ease;
+
+    margin-bottom:22px;
+}
+
+.message p.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+.signature{
+
+    text-align:right;
+
+    margin-top:40px;
+
+    color:#d6336c;
+
+    font-size:1.3rem;
+
+    font-weight:bold;
+}
+
+/* Petals */
+
+.petal{
+
+    position:fixed;
+
+    top:-60px;
+
+    pointer-events:none;
+
+    z-index:9999;
+
+    animation:petalFall linear forwards;
+}
+
+@keyframes petalFall{
+
+    0%{
+        transform:
+        translateX(0)
+        translateY(0)
+        rotate(0deg);
+
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:
+        translateX(-60px)
+        translateY(110vh)
+        rotate(360deg);
+
+        opacity:0;
+    }
+}
+.corner-tulip{
+
+    position:absolute;
+
+    font-size:2rem;
+
+    opacity:.25;
+
+    user-select:none;
+
+    pointer-events:none;
+}
+
+.top-left{
+
+    top:18px;
+
+    left:22px;
+
+    transform:rotate(-20deg);
+}
+
+
+
+@media(max-width:768px){
+
+    .paper{
+
+        width:95%;
+        height:85vh;
+
+        padding:25px;
+    }
+
+    .letter-title{
+        font-size:1.8rem;
+    }
+
+    .message{
+        font-size:1rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" autoplay loop>
+    <source src="../assets/music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Envelope -->
+
+<div class="envelope-container" id="envelope">
+
+    <div class="envelope-back"></div>
+
+    <div class="envelope-front"></div>
+
+    <div class="seal">🌷</div>
+
+    <div class="click-text">
+        Click to Open 💌
+    </div>
+
+</div>
+
+<!-- Letter -->
+
+<div class="letter-page">
+
+    <div class="paper">
+
+    <div class="corner-tulip top-left">🌷</div>
+
+    <h1 class="letter-title">
+    💌 A Letter For You 💌
+</h1>
+
+<div class="message">
+
+    <p>Dear Keerthana 🌷,</p>
+
+    <p>Happy Birthday! 🎉🎂</p>
+
+    <p>
+        A while ago, I told you that I was working on something special for your birthday.
+        Well... this is it. 😊✨
+    </p>
+
+    <p>
+        I just wanted to wish you a day filled with happiness, laughter, good food 🍰,
+        and beautiful memories with the people who matter to you. 💛
+    </p>
+
+    <p>
+        Thank you for being a part of my college journey and for all the memories we've shared.
+        They'll always be remembered with a smile. 🌸
+    </p>
+
+    <p>
+        And... there's one thing I'd like to say.
+    </p>
+
+    <p>
+        I care about you a lot, and I'll always be grateful that our paths crossed. 🤍
+        Meeting you became one of those little moments in life that I'll always look back on with a smile. 🌷
+    </p>
+
+    <p>
+        I truly hope this year brings you good health 🌼, success ✨, peace of mind 🍃,
+        and countless reasons to smile. 😊
+        Keep being the kind, cheerful person you are, because that smile of yours has a way
+        of brightening the people around you. ☀️
+    </p>
+
+    <p>
+        And since I know how much you love tulips...
+        here's a little tulip garden just for you. 🌷🌷🌷
+    </p>
+
+    <p>
+        Always remember that you're special in your own way. 💛
+        I hope life surrounds you with people who appreciate you,
+        make you feel valued, and bring out your happiest smile. 🌼
+    </p>
+
+    <p>
+        Enjoy your special day, make lots of wonderful memories,
+        and take good care of yourself. 🤍
+    </p>
+
+    <p>
+        Once again,<br><br>
+        <strong>Happy Birthday, Keerthana! 🎂🎉🌷</strong>
+    </p>
+
+    <div class="signature">
+        With warm wishes,<br>
+        Sudhish 🌸
+    </div>
+
+</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* Envelope Open */
+
+document
+.getElementById("envelope")
+.addEventListener("click",()=>{
+
+    const envelope =
+    document.getElementById("envelope");
+
+    const page =
+    document.querySelector(".letter-page");
+
+    const paper =
+    document.querySelector(".paper");
+
+    const message =
+    document.querySelector(".message");
+
+    envelope.style.transform =
+    "scale(0) rotate(10deg)";
+
+    envelope.style.opacity="0";
+
+    setTimeout(()=>{
+
+        envelope.style.display="none";
+
+        page.style.opacity="1";
+        page.style.pointerEvents="auto";
+
+        paper.style.transform="scale(1)";
+        const title =
+document.querySelector(".letter-title");
+
+        setTimeout(()=>{
+
+    title.style.opacity="1";
+    title.style.transform="translateY(0)";
+
+},500);
+
+setTimeout(()=>{
+
+    message.style.opacity="1";
+
+    const paragraphs=
+    document.querySelectorAll(".message p");
+
+    paragraphs.forEach((p,index)=>{
+
+        setTimeout(()=>{
+
+            p.classList.add("show");
+
+        },index*650);
+
+    });
+
+},1600);
+
+        },800);
+
+    },1000);
+
+
+
+/* Petals */
+
+function createPetal(){
+
+    const petal=document.createElement("img");
+
+    petal.src="../assets/petal.png";
+
+    petal.className="petal";
+
+    if(Math.random()<0.5){
+        petal.style.left=Math.random()*20+"vw";
+    }
+    else{
+        petal.style.left=(80+Math.random()*20)+"vw";
+    }
+
+    petal.style.width=
+    (20+Math.random()*20)+"px";
+
+    petal.style.animationDuration=
+    (8+Math.random()*5)+"s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(()=>{
+        petal.remove();
+    },12000);
+}
+
+setInterval(createPetal,180);
+
+/* Music Continuation */
+
+const music =
+document.getElementById("bgMusic");
+
+music.addEventListener(
+"loadedmetadata",
+()=>{
+
+const savedTime =
+localStorage.getItem("musicTime");
+
+if(savedTime){
+    music.currentTime =
+    parseFloat(savedTime);
+}
+
+});
+
+setInterval(()=>{
+
+localStorage.setItem(
+"musicTime",
+music.currentTime
+);
+
+},500);
+
+</script>
+
+</body>
+</html>
