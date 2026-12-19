@@ -14,7 +14,8 @@
 }
 
 body{
-    height:100vh;
+    min-height:100vh;
+    min-height:100dvh;
     overflow:hidden;
 
     background:
@@ -372,236 +373,82 @@ body::before{
 
 <body>
 
-<audio id="bgMusic" autoplay loop>
-    <source src="../assets/music.mp3" type="audio/mpeg">
-</audio>
-
 <!-- Envelope -->
 
 <div class="envelope-container" id="envelope">
-
     <div class="envelope-back"></div>
-
     <div class="envelope-front"></div>
-
     <div class="seal">🌷</div>
-
-    <div class="click-text">
-        Click to Open 💌
-    </div>
-
+    <div class="click-text">Click to Open 💌</div>
 </div>
 
 <!-- Letter -->
 
 <div class="letter-page">
-
     <div class="paper">
 
-    <div class="corner-tulip top-left">🌷</div>
+        <div class="corner-tulip top-left">🌷</div>
 
-    <h1 class="letter-title">
-    💌 A Letter For You 💌
-</h1>
+        <h1 class="letter-title">💌 A Letter For You 💌</h1>
 
-<div class="message">
-
-    <p>Dear Keerthana 🌷,</p>
-
-    <p>Happy Birthday! 🎉🎂</p>
-
-    <p>
-        A while ago, I told you that I was working on something special for your birthday.
-        Well... this is it. 😊✨
-    </p>
-
-    <p>
-        I just wanted to wish you a day filled with happiness, laughter, good food 🍰,
-        and beautiful memories with the people who matter to you. 💛
-    </p>
-
-    <p>
-        Thank you for being a part of my college journey and for all the memories we've shared.
-        They'll always be remembered with a smile. 🌸
-    </p>
-
-    <p>
-        And... there's one thing I'd like to say.
-    </p>
-
-    <p>
-        I care about you a lot, and I'll always be grateful that our paths crossed. 🤍
-        Meeting you became one of those little moments in life that I'll always look back on with a smile. 🌷
-    </p>
-
-    <p>
-        I truly hope this year brings you good health 🌼, success ✨, peace of mind 🍃,
-        and countless reasons to smile. 😊
-        Keep being the kind, cheerful person you are, because that smile of yours has a way
-        of brightening the people around you. ☀️
-    </p>
-
-    <p>
-        And since I know how much you love tulips...
-        here's a little tulip garden just for you. 🌷🌷🌷
-    </p>
-
-    <p>
-        Always remember that you're special in your own way. 💛
-        I hope life surrounds you with people who appreciate you,
-        make you feel valued, and bring out your happiest smile. 🌼
-    </p>
-
-    <p>
-        Enjoy your special day, make lots of wonderful memories,
-        and take good care of yourself. 🤍
-    </p>
-
-    <p>
-        Once again,<br><br>
-        <strong>Happy Birthday, Keerthana! 🎂🎉🌷</strong>
-    </p>
-
-    <div class="signature">
-        With warm wishes,<br>
-        Sudhish 🌸
-    </div>
-
-</div>
-
-        </div>
+        <div class="message" id="message"></div>
 
     </div>
-
 </div>
 
+<script src="../config.js"></script>
+<script src="../site.js"></script>
+<script src="../music.js"></script>
+<script src="../petals.js"></script>
 <script>
 
-/* Envelope Open */
+/* ---------- Letter text comes from config.js (and changes a little every year) ---------- */
 
-document
-.getElementById("envelope")
-.addEventListener("click",()=>{
+const message = document.getElementById("message");
 
-    const envelope =
-    document.getElementById("envelope");
+message.innerHTML =
+    buildFinalLetter().map(text => "<p>" + text + "</p>").join("") +
+    '<p class="signature">' + fill(SITE.finalLetter.signature) + "</p>";
 
-    const page =
-    document.querySelector(".letter-page");
+/* ---------- Envelope opens, letter fades in line by line ---------- */
 
-    const paper =
-    document.querySelector(".paper");
+document.getElementById("envelope").addEventListener("click", () => {
 
-    const message =
-    document.querySelector(".message");
+    const envelope = document.getElementById("envelope");
+    const page  = document.querySelector(".letter-page");
+    const paper = document.querySelector(".paper");
+    const title = document.querySelector(".letter-title");
 
-    envelope.style.transform =
-    "scale(0) rotate(10deg)";
+    envelope.style.transform = "scale(0) rotate(10deg)";
+    envelope.style.opacity = "0";
 
-    envelope.style.opacity="0";
+    setTimeout(() => {
 
-    setTimeout(()=>{
+        envelope.style.display = "none";
 
-        envelope.style.display="none";
+        page.style.opacity = "1";
+        page.style.pointerEvents = "auto";
 
-        page.style.opacity="1";
-        page.style.pointerEvents="auto";
+        paper.style.transform = "scale(1)";
 
-        paper.style.transform="scale(1)";
-        const title =
-document.querySelector(".letter-title");
+        setTimeout(() => {
+            title.style.opacity = "1";
+            title.style.transform = "translateY(0)";
+        }, 500);
 
-        setTimeout(()=>{
+        setTimeout(() => {
+            message.style.opacity = "1";
 
-    title.style.opacity="1";
-    title.style.transform="translateY(0)";
+            document.querySelectorAll(".message p").forEach((p, index) => {
+                setTimeout(() => p.classList.add("show"), index * 650);
+            });
+        }, 1600);
 
-},500);
-
-setTimeout(()=>{
-
-    message.style.opacity="1";
-
-    const paragraphs=
-    document.querySelectorAll(".message p");
-
-    paragraphs.forEach((p,index)=>{
-
-        setTimeout(()=>{
-
-            p.classList.add("show");
-
-        },index*650);
-
-    });
-
-},1600);
-
-        },800);
-
-    },1000);
-
-
-
-/* Petals */
-
-function createPetal(){
-
-    const petal=document.createElement("img");
-
-    petal.src="../assets/petal.png";
-
-    petal.className="petal";
-
-    if(Math.random()<0.5){
-        petal.style.left=Math.random()*20+"vw";
-    }
-    else{
-        petal.style.left=(80+Math.random()*20)+"vw";
-    }
-
-    petal.style.width=
-    (20+Math.random()*20)+"px";
-
-    petal.style.animationDuration=
-    (8+Math.random()*5)+"s";
-
-    document.body.appendChild(petal);
-
-    setTimeout(()=>{
-        petal.remove();
-    },12000);
-}
-
-setInterval(createPetal,180);
-
-/* Music Continuation */
-
-const music =
-document.getElementById("bgMusic");
-
-music.addEventListener(
-"loadedmetadata",
-()=>{
-
-const savedTime =
-localStorage.getItem("musicTime");
-
-if(savedTime){
-    music.currentTime =
-    parseFloat(savedTime);
-}
+    }, 800);
 
 });
 
-setInterval(()=>{
-
-localStorage.setItem(
-"musicTime",
-music.currentTime
-);
-
-},500);
+startFallingPetals();
 
 </script>
 

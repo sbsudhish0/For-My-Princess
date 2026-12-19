@@ -400,3 +400,17 @@ body.fade-out{
     }
 
 }
+
+/* ---------- Small screens (phones) ---------- */
+@media (max-width:600px){
+    body{height:auto;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
+    .welcomeContent{padding:0 20px}
+    .welcomeContent h1{font-size:2rem}
+    .welcomeContent p{font-size:1rem}
+    .container{padding:20px 12px}
+    .container h1{font-size:1.8rem}
+    .card{width:calc((100vw - 64px) / 4);height:78px;margin:4px;padding-top:12px;border-radius:14px;box-sizing:border-box}
+    .card span{font-size:22px}
+    .card p{font-size:12px;margin:4px 0 0}
+    .watermark{font-size:60px}
+}
